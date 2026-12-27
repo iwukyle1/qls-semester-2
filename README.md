@@ -7,11 +7,11 @@ Any teacher is welcome to use them.
 |---|---|---|
 | `jobs.html` | Project: two job offers (linear models) | 51 |
 | `shirts.html` | Project: T-shirt business (polynomials, quadratics) | 53 |
-| `quiz1.html` | Quiz: Units 1 and 2 | 50 |
+| `quiz1.html` | Quiz: Units 8 and 9 | 50 |
 | `million.html` | Project: when will I be a millionaire (logarithms) | 37 |
 | `debt.html` | Lesson: scientific notation and the national debt | 25 |
 | `remodel.html` | Project: remodel a room (geometry, measurement) | 44 |
-| `quiz2.html` | Quiz: Units 3 and 4 | 50 |
+| `quiz2.html` | Quiz: Units 10 and 11 | 50 |
 | `carnival.html` | Project: carnival game (probability, expected value) | 39 |
 | `survey.html` | Project: school survey (inference) | 44 |
 

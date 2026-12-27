@@ -1,4 +1,4 @@
-/* Quiz 1: Units 1 and 2. Linear functions and equations, polynomials and quadratics.
+/* Quiz 1: Units 8 and 9. Linear functions and equations, polynomials and quadratics.
    gen(R) makes each student's numbers. mc: the FIRST choice is correct (the site shuffles them).
    fewer: true = removed by the IEP/504 "Fewer questions" setting. */
 (function () {
@@ -7,7 +7,7 @@
   const quad = (a, b, c) => `${a === 1 ? "" : a === -1 ? "−" : String(a).replace("-", "−")}x<sup>2</sup>${b ? sg(b, "x") : ""}${c ? sg(c) : ""}`;
   const fac = (r) => `(x${r < 0 ? " + " + -r : " − " + r})`;
   window.QUIZ = {
-    id: "quiz1", title: "Quiz: Units 1 and 2", topics: "Linear functions, polynomials and quadratics", minutes: 40,
+    id: "quiz1", title: "Quiz: Units 8 and 9", topics: "Linear functions, polynomials and quadratics", minutes: 40,
     formulas: [
       ["Linear function", "y = mx + b", "m is the rate of change (slope). b is the starting amount (y-intercept)."],
       ["Slope", "m = (y₂ − y₁) ÷ (x₂ − x₁)", "The change in y divided by the change in x."],

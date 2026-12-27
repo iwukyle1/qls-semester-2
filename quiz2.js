@@ -1,4 +1,4 @@
-/* Quiz 2: Units 3 and 4. Logarithms, geometry, measurement and scientific notation. Same format as quiz1.js. */
+/* Quiz 2: Units 10 and 11. Logarithms, geometry, measurement and scientific notation. Same format as quiz1.js. */
 (function () {
   const m0 = (x) => "$" + x.toLocaleString("en-US"), n0 = (x) => x.toLocaleString("en-US");
   const sci = (a, n) => `${a} × 10<sup>${String(n).replace("-", "−")}</sup>`;
@@ -7,7 +7,7 @@
   const T = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a || "middle"}">${t}</text>`;
   const box = (l, w, h, u) => svg(300, 175, `<path class="sh" d="M40 60H200V150H40Z"/><path class="sh" d="M40 60L90 25H250L200 60Z"/><path class="sh" d="M200 60L250 25V115L200 150Z"/>${T(120, 168, l + " " + u)}${T(240, 145, w + " " + u, "start")}${T(34, 110, h + " " + u, "end")}`, `Rectangular prism, ${l} by ${w} by ${h} ${u}`);
   window.QUIZ = {
-    id: "quiz2", title: "Quiz: Units 3 and 4", topics: "Logarithms, geometry, measurement and scientific notation", minutes: 40,
+    id: "quiz2", title: "Quiz: Units 10 and 11", topics: "Logarithms, geometry, measurement and scientific notation", minutes: 40,
     formulas: [
       ["Logarithm", "log<sub>b</sub>(N) = x means b<sup>x</sup> = N", "A logarithm is an exponent."],
       ["Solving bˣ = N", "x = log(N) ÷ log(b)", ""],
