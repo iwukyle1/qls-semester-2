@@ -12,6 +12,23 @@ window.QUIZ_CONFIG = {
     remodel: "2027-03-15", quiz2: "2027-03-19", carnival: "2027-04-12", survey: "2027-05-06",
   },
 
+  // School survey project: the anonymous Google Form, its results page, and its yes/no questions.
+  // If you change a question on the form, change it here too (same wording, same order).
+  survey: {
+    form: "https://docs.google.com/forms/d/e/1FAIpQLSerAPSdcb0306XCuqcgcsX3xcLk6syt8AmHuwcj1qjKhlRzDQ/viewform",
+    results: "https://docs.google.com/forms/d/1z0LSCqY1iEzKiPpoQIaX-L1iDS7lxj3ndpEDrv55g74/viewanalytics",
+    questions: [
+      "Do you have a paid job right now?",
+      "Did you eat breakfast today?",
+      "Are you on a school team or in a school club this year?",
+      "Do you have a pet at home?",
+      "Do you usually sleep at least 8 hours on school nights?",
+      "Should school start later in the morning?",
+      "Is your phone an iPhone?",
+      "Do you usually spend more than 3 hours a day on your phone?",
+    ],
+  },
+
   // Projects: credit for getting an answer right on the 1st, 2nd and 3rd check. After 3 misses the answer is shown
   // and the student moves on with revealCredit. Written answers earn full points for meeting the word count.
   tryCredit: [1, 0.9, 0.8],

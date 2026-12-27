@@ -26,6 +26,7 @@ Any teacher is welcome to use them.
 - `tryCredit`, `revealCredit`: project credit for each try.
 - `leavePenalty`: points off each time a student leaves a quiz (0 only records it).
 - `showKeyAfterSubmit`: set to `false` if another class takes the quiz later that day.
+- `survey`: the Google Form, its results page and its questions for the school survey project. Keep the wording the same in both places.
 - The teacher codes are the same as the final exam's. Only scrambled versions are stored.
 
 ## Good to know

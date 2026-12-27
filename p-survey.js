@@ -3,16 +3,16 @@
   const f = (x, d) => (isFinite(x) ? x.toFixed(d) : "?");
   const Phi = (z) => (window.QLSCalc && window.QLSCalc.Phi ? window.QLSCalc.Phi(z) : NaN);
   window.PROJECT = { id: "survey", title: "What Does Our School Think?", days: "2 class days.", group: true,
-    intro: "Use your group's survey question and results. Build a confidence interval, then test a claim about the whole school.",
+    intro: "Pick one question from the school survey and look up the results. Build a confidence interval, then test a claim about the whole school.",
     pages(R, v, S) {
       const n = v("n"), x = v("x"), c = v("claim"), p = x / n, p0 = c / 100, dir = S.ans.dir, more = dir === 0, se = Math.sqrt((p * (1 - p)) / n), me = 1.96 * se, lo = p - me, hi = p + me, s0 = Math.sqrt((p0 * (1 - p0)) / n), z = (p - p0) / s0, pv = dir == null ? NaN : more ? 1 - Phi(z) : Phi(z), sig = pv < 0.05, big = x >= 10 && n - x >= 10;
-      const all = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "b1", "b2", "b3", "b4", "b5"], q = String(S.ans.ques || "").replace(/[<>&]/g, "").slice(0, 160), n1 = R.pick([100, 200, 400]), p1 = R.pick([0.4, 0.5, 0.6]), me1 = 1.96 * Math.sqrt((p1 * (1 - p1)) / n1);
+      const all = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "b1", "b2", "b3", "b4", "b5"], SV = window.QUIZ_CONFIG.survey, q = String(SV.questions[S.ans.ques] || "").replace(/[<>&]/g, ""), n1 = R.pick([100, 200, 400]), p1 = R.pick([0.4, 0.5, 0.6]), me1 = 1.96 * Math.sqrt((p1 * (1 - p1)) / n1), pn = R.pick([110, 120, 140, 150, 160]), px = Math.round(pn * R.pick([0.38, 0.44, 0.57, 0.63]));
       return [
-        { tab: "1. Your data", day: "Day 1", title: "Your survey", html: "<p>Use the results from your group's yes/no question. If you don't have results, survey people in the room.</p>", items: [
-          { id: "ques", type: "text", words: 4, points: 1, prompt: "Type your yes/no survey question." },
-          { id: "n", type: "data", int: true, min: 20, max: 3000, points: 1, unitAfter: "people", resets: all, prompt: "How many people answered?" },
+        { tab: "1. Your data", day: "Day 1", title: "Your survey", html: `<p>Students answered an anonymous school survey. Pick one question and look up its results.</p><p><a class="btn" href="${SV.results}" target="_blank" rel="noopener">Open the survey results</a></p><ol><li>Find your question. The number of responses is under it.</li><li>Point to or tap the <strong>Yes</strong> part of the chart to see how many people said yes. If you see only a percent, multiply it by the number of responses and round to a whole number.</li></ol><details><summary>Fewer than 20 responses?</summary><p>Use these made-up practice results: <strong>${pn}</strong> people answered and <strong>${px}</strong> said yes.</p></details>`, items: [
+          { id: "ques", type: "pick", points: 1, prompt: "Which question will your group study?", options: SV.questions },
+          { id: "n", type: "data", int: true, min: 20, max: 3000, points: 1, unitAfter: "people", resets: all, prompt: "How many people answered your question?" },
           { id: "x", type: "data", int: true, min: 1, max: isFinite(n) ? n - 1 : 2999, points: 1, unitAfter: "people", resets: all, prompt: "How many said <strong>yes</strong>?" },
-          { id: "how", type: "pick", points: 1, prompt: "How were people chosen?", options: ["A random sample of the school", "Classes whose teachers shared the survey", "Whoever was in our class"] },
+          { id: "how", type: "pick", points: 1, prompt: "How were people chosen?", options: ["Classes whose teachers shared the survey", "Whoever was in our class", "We used the made-up practice results"] },
           { id: "claim", type: "data", int: true, min: 5, max: 95, points: 1, unitAfter: "%", resets: ["b1", "b2", "b3", "b4", "b5"], prompt: "Make a claim to test. “About ___% of students at our school would say yes.” Choose a percent you would have guessed <strong>before</strong> the survey." },
           { id: "dir", type: "pick", drives: true, points: 1, resets: ["b1", "b2", "b3", "b4", "b5"], prompt: "Do you suspect the real percent is higher or lower than that claim?", options: ["Higher than the claim", "Lower than the claim"] }] },
         { tab: "2. Interval", day: "Day 1", title: "Build a 95% confidence interval", html: `<p><strong>${q}</strong></p><p>${isFinite(p) ? `${x} of ${n} people said yes.` : ""}</p><p>Use p̂ ± 1.96 × √( p̂(1 − p̂) ÷ n ).</p>`, items: [
